@@ -52,7 +52,8 @@ def classes : List ClassTally := [⟨2, 200, 2, true⟩, ⟨1, 100, 1, true⟩, 
 /-- At the illustrative tier, the impact floor `Q_{1/4} = 65` clears `τ = 60`. The capped quorum
 and the human term are met, so the gate passes. -/
 example : impactMet exampleTier impact = true := by decide
-example : quorumMet exampleTier 100 5 classes = true ∧ humanMet exampleTier 100 5 classes = true := by
+example :
+    quorumMet exampleTier 100 5 classes = true ∧ humanMet exampleTier 100 5 classes = true := by
   decide
 example : gate (some exampleTier) 100 true 5 impact classes = true := by decide
 
