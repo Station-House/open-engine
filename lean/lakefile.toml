@@ -1,0 +1,19 @@
+name = "OpenEngine"
+version = "0.1.0"
+defaultTargets = ["OpenEngine", "OpenEngineWitness"]
+
+# Lean core and Std only: no Mathlib in the specification.
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "OpenEngine"
+
+# Vacuity witnesses: for each headline theorem, an instance where its hypotheses hold together
+# (`.wit`) and, for the hypotheses that matter, a counterexample once one is dropped (`.drop_*`).
+[[lean_lib]]
+name = "OpenEngineWitness"
+roots = ["OpenEngine.Witness"]
