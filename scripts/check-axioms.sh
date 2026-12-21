@@ -19,4 +19,4 @@ check() {  # dir file allowed-regex expected-count
 }
 
 check lean SpecAxioms.lean 'propext|Quot\.sound' 37
-check refinement RefinementAxioms.lean 'propext|Classical\.choice|Quot\.sound' 9
+check refinement RefinementAxioms.lean 'propext|Classical\.choice|Quot\.sound' 10

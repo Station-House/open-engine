@@ -27,11 +27,45 @@ algorithm and every parameter. Some examples:
 [`docs/design.md`](docs/design.md) explains the model, every theorem in plain words, and what is
 assumed.
 
+## A worked example
+
+Five reviewers score one proposal on a 0–100 scale. Every step below is checked by `decide` in
+[`lean/OpenEngine/Example.lean`](lean/OpenEngine/Example.lean). The numbers are arbitrary.
+
+| Reviewer | Weight | Impact | Clarity | Supports |
+|---|---|---|---|---|
+| 1 | 1 | 70 | 50 | yes |
+| 2 | 1 | 80 | 40 | yes |
+| 3 | 2 | 65 | 55 | yes |
+| 4 | 1 | 90 | 45 | yes |
+| 5 | 1 | 20 | 90 | no |
+
+1. **Score per criterion.** The weighted median of impact is 65: half the weight (3 of 6) is at
+   or below 65. Clarity's median is 50.
+2. **The adversary's reach.** Suppose reviewer 5 is adversarial. Without them the impact median
+   would be 70. They moved it by 5, but only within the honest reviewers' own scores. That
+   containment is the honest-bounds theorem.
+3. **Priority.**
+   - With criterion weights 60 and 40, `Base = ⌊(60·65 + 40·50) / 100⌋ = 59`.
+   - Seven net up-votes add community interest `min(10, 2·log2 8) = 6`.
+   - An age of 3 adds `min(3, 5) = 3`.
+   - So `P = 68`.
+   - A million up-votes would add at most the clip, 10.
+4. **Rank.** Against two other proposals with priorities 70 and 50, one is ahead.
+5. **Gate** at the illustrative tier (`q = 1/2`, `c = 1/4`, `h = 1/8`, `τ = 60`, `ρ = 1/4`):
+   - The impact floor `Q_{1/4} = 65` clears `τ = 60`.
+   - Support comes from three classes: reviewers 1 and 2 together, reviewer 3 alone, and
+     reviewers 4 and 5 as one non-human class. Each class is capped at a quarter of the seats.
+     The capped total meets the quorum, and human support meets its term.
+   - So the gate passes.
+   - A single class holding every seat could not pass on its own, however unanimous.
+
 ## Layout
 
 | Path | What |
 |---|---|
 | `lean/OpenEngine/` | The specification and its proofs. Lean core only, no Mathlib. |
+| `lean/OpenEngine/Example.lean` | The worked example above, checked. |
 | `lean/OpenEngine/Witness/` | Vacuity witnesses: each headline theorem's hypotheses hold together in a concrete instance, and dropping a hypothesis breaks the conclusion. |
 | `rust/` | The reference implementation (`no_std`, no `unsafe`, no dependencies). |
 | `refinement/` | The Charon/Aeneas translation of `rust/` to Lean, and the proofs that each Rust function equals its specification. |
@@ -79,6 +113,11 @@ This repository is the decision algorithm and its proofs. Every parameter in it 
 variable; the concrete values in examples and tests are arbitrary, chosen for illustration.
 
 Deployment, tuning and abuse-resistance layers are not part of this repository.
+
+## Contributing and security
+
+Issues and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). To report a flaw
+in a proof, the implementation or the algorithm's guarantees, see [SECURITY.md](SECURITY.md).
 
 ## License
 

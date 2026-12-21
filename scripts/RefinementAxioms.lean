@@ -11,3 +11,4 @@ fails on `sorryAx` or any other axiom (for example, an unmodelled external funct
 #print axioms Refinement.Arith.cap_at_spec
 #print axioms Refinement.Priority.priority_refines
 #print axioms Refinement.GateR.gate_refines
+#print axioms Refinement.RankR.ahead_refines

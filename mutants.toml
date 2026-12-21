@@ -50,3 +50,9 @@ name = "humans-count-all-classes"
 file = "rust/src/gate.rs"
 find = "if c.human {\n            acc += seats(&c);"
 replace = "if c.human || c.k > 0 {\n            acc += seats(&c);"
+
+[[mutant]]
+name = "rank-tie-break-inclusive"
+file = "rust/src/rank.rs"
+find = "if k.tb < tb {"
+replace = "if k.tb <= tb {"
