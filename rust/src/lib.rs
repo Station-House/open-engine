@@ -4,6 +4,7 @@
 //!   quantile and median (`OpenEngine.quantile`, `OpenEngine.med`);
 //! - [`aggregate::base`]: the weighted sum of criterion medians;
 //! - [`priority`]: priority with clipped community-interest, feature and aging terms;
+//! - [`rank`]: the number of sessions ahead in the ranking;
 //! - [`gate`]: the capped class-quorum gate.
 //!
 //! The crate is translated to Lean by Charon and Aeneas (`refinement/`), and each function is
@@ -19,6 +20,7 @@ pub mod aggregate;
 pub mod arith;
 pub mod gate;
 pub mod priority;
+pub mod rank;
 
 /// One reviewer's ballot on one criterion (`OpenEngine.Ballot`): reviewer key, aggregation
 /// weight, fixed-point score.

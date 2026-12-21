@@ -146,6 +146,7 @@ specification's value:
 | `aggregate::base` | `base` | `base_refines` | `AggBounds` |
 | `priority::priority` | `priority` | `priority_refines` | `PrioBounds` |
 | `gate::gate` | `gate` | `gate_refines` | `GateBounds` |
+| `rank::ahead` | `ahead` | `ahead_refines` | the number of keys fits `u64` |
 | `arith::div_floor`, `log2`, `cap_at` | Lean's `/`, `Nat.log2`, `capAt` | `div_floor_spec`, `log2_spec`, `cap_at_spec` | `0 ≤ d` for `div_floor` |
 
 The bounds are explicit size limits under which no machine integer overflows. Rust's overflow

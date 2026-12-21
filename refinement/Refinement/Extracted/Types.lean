@@ -21,7 +21,7 @@ set_option maxRecDepth 2048
 namespace open_engine
 
 /-- [open_engine::Ballot]
-    Source: 'src/lib.rs', lines 27:0-31:1
+    Source: 'src/lib.rs', lines 29:0-33:1
     Visibility: public -/
 structure Ballot where
   key : Std.U64
@@ -75,5 +75,12 @@ structure priority.Feature where
   beta : Std.I64
   b : Std.U64
   value : Std.I64
+
+/-- [open_engine::rank::Key]
+    Source: 'src/rank.rs', lines 8:0-11:1
+    Visibility: public -/
+structure rank.Key where
+  p : Std.I64
+  tb : Std.U64
 
 end open_engine

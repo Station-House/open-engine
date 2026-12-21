@@ -26,7 +26,7 @@ noncomputable section
 namespace open_engine
 
 /-- [open_engine::weight_le]: loop body 0:
-    Source: 'src/lib.rs', lines 48:4-53:5
+    Source: 'src/lib.rs', lines 50:4-55:5
     Visibility: public -/
 @[rust_loop_body]
 def weight_le_loop.body
@@ -45,7 +45,7 @@ def weight_le_loop.body
   else ok (done acc)
 
 /-- [open_engine::weight_le]: loop 0:
-    Source: 'src/lib.rs', lines 48:4-53:5
+    Source: 'src/lib.rs', lines 50:4-55:5
     Visibility: public -/
 @[rust_loop]
 def weight_le_loop
@@ -57,14 +57,14 @@ def weight_le_loop
     (acc, i)
 
 /-- [open_engine::weight_le]:
-    Source: 'src/lib.rs', lines 45:0-55:1
+    Source: 'src/lib.rs', lines 47:0-57:1
     Visibility: public -/
 @[reducible]
 def weight_le (bs : Slice Ballot) (t : Std.I64) : Result Std.U64 := do
   weight_le_loop bs t 0#u64 0#usize
 
 /-- [open_engine::total_weight]: loop body 0:
-    Source: 'src/lib.rs', lines 37:4-40:5
+    Source: 'src/lib.rs', lines 39:4-42:5
     Visibility: public -/
 @[rust_loop_body]
 def total_weight_loop.body
@@ -81,7 +81,7 @@ def total_weight_loop.body
   else ok (done acc)
 
 /-- [open_engine::total_weight]: loop 0:
-    Source: 'src/lib.rs', lines 37:4-40:5
+    Source: 'src/lib.rs', lines 39:4-42:5
     Visibility: public -/
 @[rust_loop]
 def total_weight_loop
@@ -91,7 +91,7 @@ def total_weight_loop
     (acc, i)
 
 /-- [open_engine::total_weight]:
-    Source: 'src/lib.rs', lines 34:0-42:1
+    Source: 'src/lib.rs', lines 36:0-44:1
     Visibility: public -/
 @[reducible]
 def total_weight (bs : Slice Ballot) : Result Std.U64 := do
@@ -539,27 +539,27 @@ def gate.gate
     else ok false
 
 /-- [open_engine::{impl core::clone::Clone for open_engine::Ballot}::clone]:
-    Source: 'src/lib.rs', lines 25:9-25:14
+    Source: 'src/lib.rs', lines 27:9-27:14
     Visibility: public -/
 def Ballot.Insts.CoreCloneClone.clone (self : Ballot) : Result Ballot := do
   ok self
 
 /-- Trait implementation: [open_engine::{impl core::clone::Clone for open_engine::Ballot}]
-    Source: 'src/lib.rs', lines 25:9-25:14 -/
+    Source: 'src/lib.rs', lines 27:9-27:14 -/
 @[reducible]
 def Ballot.Insts.CoreCloneClone : core.clone.Clone Ballot := {
   clone := Ballot.Insts.CoreCloneClone.clone
 }
 
 /-- Trait implementation: [open_engine::{impl core::marker::Copy for open_engine::Ballot}]
-    Source: 'src/lib.rs', lines 25:16-25:20 -/
+    Source: 'src/lib.rs', lines 27:16-27:20 -/
 @[reducible]
 def Ballot.Insts.CoreMarkerCopy : core.marker.Copy Ballot := {
   cloneInst := Ballot.Insts.CoreCloneClone
 }
 
 /-- [open_engine::quantile]: loop body 0:
-    Source: 'src/lib.rs', lines 63:4-79:5
+    Source: 'src/lib.rs', lines 65:4-81:5
     Visibility: public -/
 @[rust_loop_body]
 def quantile_loop.body
@@ -595,7 +595,7 @@ def quantile_loop.body
   else ok (done best)
 
 /-- [open_engine::quantile]: loop 0:
-    Source: 'src/lib.rs', lines 63:4-79:5
+    Source: 'src/lib.rs', lines 65:4-81:5
     Visibility: public -/
 @[rust_loop]
 def quantile_loop
@@ -608,7 +608,7 @@ def quantile_loop
     (best, i)
 
 /-- [open_engine::quantile]:
-    Source: 'src/lib.rs', lines 59:0-81:1
+    Source: 'src/lib.rs', lines 61:0-83:1
     Visibility: public -/
 def quantile
   (num : Std.U64) (den : Std.U64) (bs : Slice Ballot) :
@@ -781,5 +781,79 @@ def priority.priority
   let i1 ← base + c
   let i2 ← i1 + f
   i2 + a
+
+/-- [open_engine::rank::{impl core::clone::Clone for open_engine::rank::Key}::clone]:
+    Source: 'src/rank.rs', lines 6:9-6:14
+    Visibility: public -/
+def rank.Key.Insts.CoreCloneClone.clone
+  (self : rank.Key) : Result rank.Key := do
+  ok self
+
+/-- Trait implementation: [open_engine::rank::{impl core::clone::Clone for open_engine::rank::Key}]
+    Source: 'src/rank.rs', lines 6:9-6:14 -/
+@[reducible]
+def rank.Key.Insts.CoreCloneClone : core.clone.Clone rank.Key := {
+  clone := rank.Key.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [open_engine::rank::{impl core::marker::Copy for open_engine::rank::Key}]
+    Source: 'src/rank.rs', lines 6:16-6:20 -/
+@[reducible]
+def rank.Key.Insts.CoreMarkerCopy : core.marker.Copy rank.Key := {
+  cloneInst := rank.Key.Insts.CoreCloneClone
+}
+
+/-- [open_engine::rank::ahead_of]:
+    Source: 'src/rank.rs', lines 14:0-26:1
+    Visibility: public -/
+def rank.ahead_of
+  (p : Std.I64) (tb : Std.U64) (k : rank.Key) : Result Std.U64 := do
+  if p < k.p
+  then ok 1#u64
+  else if p = k.p
+       then if k.tb < tb
+            then ok 1#u64
+            else ok 0#u64
+       else ok 0#u64
+
+/-- [open_engine::rank::ahead]: loop body 0:
+    Source: 'src/rank.rs', lines 32:4-35:5
+    Visibility: public -/
+@[rust_loop_body]
+def rank.ahead_loop.body
+  (p : Std.I64) (tb : Std.U64) (others : Slice rank.Key) (acc : Std.U64)
+  (i : Std.Usize) :
+  Result (ControlFlow (Std.U64 × Std.Usize) Std.U64)
+  := do
+  let i1 := Slice.len others
+  if i < i1
+  then
+    let k ← Slice.index_usize others i
+    let i2 ← rank.ahead_of p tb k
+    let acc1 ← acc + i2
+    let i3 ← i + 1#usize
+    ok (cont (acc1, i3))
+  else ok (done acc)
+
+/-- [open_engine::rank::ahead]: loop 0:
+    Source: 'src/rank.rs', lines 32:4-35:5
+    Visibility: public -/
+@[rust_loop]
+def rank.ahead_loop
+  (p : Std.I64) (tb : Std.U64) (others : Slice rank.Key) (acc : Std.U64)
+  (i : Std.Usize) :
+  Result Std.U64
+  := do
+  loop
+    (fun (acc1, i1) => rank.ahead_loop.body p tb others acc1 i1)
+    (acc, i)
+
+/-- [open_engine::rank::ahead]:
+    Source: 'src/rank.rs', lines 29:0-37:1
+    Visibility: public -/
+@[reducible]
+def rank.ahead
+  (p : Std.I64) (tb : Std.U64) (others : Slice rank.Key) : Result Std.U64 := do
+  rank.ahead_loop p tb others 0#u64 0#usize
 
 end open_engine
