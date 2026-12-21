@@ -1,0 +1,16 @@
+[package]
+name = "open-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Reference implementation of a robust consensus algorithm: weighted quantiles, clipped priority and a capped class-quorum gate, proved equal to its Lean specification"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+
+[profile.release]
+# An integer overflow must panic, never wrap.
+overflow-checks = true

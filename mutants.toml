@@ -1,0 +1,52 @@
+# Mutants of the Rust reference implementation. Each must make the refinement proofs fail to
+# build: if one survives, a refinement theorem doesn't pin down the behaviour it changes.
+# `scripts/mutants.py` applies each in a scratch copy of the repository, re-extracts with
+# Charon/Aeneas and runs `lake build` in refinement/.
+
+[[mutant]]
+name = "quantile-test-strict"
+file = "rust/src/lib.rs"
+find = "if (num as u128) * (total as u128) <= (den as u128) * (mass as u128) {\n            best = match best {\n                None => Some(c),"
+replace = "if (num as u128) * (total as u128) < (den as u128) * (mass as u128) {\n            best = match best {\n                None => Some(c),"
+
+[[mutant]]
+name = "counted-keeps-zero-weights"
+file = "rust/src/aggregate.rs"
+find = "if b.w != 0 {"
+replace = "if b.w != 1 {"
+
+[[mutant]]
+name = "div-floor-exact-division"
+file = "rust/src/arith.rs"
+find = "if r < 0 {"
+replace = "if r <= 0 {"
+
+[[mutant]]
+name = "ci-log-offset"
+file = "rust/src/priority.rs"
+find = "let l = log2(a + 1);"
+replace = "let l = log2(a + 2);"
+
+[[mutant]]
+name = "gate-panel-of-one"
+file = "rust/src/gate.rs"
+find = "&& 0 < n"
+replace = "&& 1 < n"
+
+[[mutant]]
+name = "human-term-strict"
+file = "rust/src/gate.rs"
+find = "(t.hn as u128) * (n as u128) * (s as u128) <= (t.hd as u128) * human_seats(cs)"
+replace = "(t.hn as u128) * (n as u128) * (s as u128) < (t.hd as u128) * human_seats(cs)"
+
+[[mutant]]
+name = "class-cap-is-quorum"
+file = "rust/src/gate.rs"
+find = "cap_at128(\n        class_cap(t, s, n),"
+replace = "cap_at128(\n        quorum_req(t, s, n),"
+
+[[mutant]]
+name = "humans-count-all-classes"
+file = "rust/src/gate.rs"
+find = "if c.human {\n            acc += seats(&c);"
+replace = "if c.human || c.k > 0 {\n            acc += seats(&c);"

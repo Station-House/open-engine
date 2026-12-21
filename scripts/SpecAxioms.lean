@@ -1,0 +1,41 @@
+import OpenEngine
+/-! Axioms of the specification's headline theorems. `scripts/check-axioms.sh` reads this output:
+each must use no axiom beyond `propext` and `Quot.sound`. -/
+open OpenEngine OpenEngine.Tails
+#print axioms med_box
+#print axioms med_le_honest_quantile
+#print axioms honest_quantile_le_med
+#print axioms quantile_le_honest_quantile
+#print axioms honest_quantile_le_quantile
+#print axioms med_mono_raise
+#print axioms quantile_mono_raise
+#print axioms quantile_perm
+#print axioms med_perm
+#print axioms tail_choices
+#print axioms tail_seqs
+#print axioms tail_union
+#print axioms tail_inclusion
+#print axioms binTail_share
+#print axioms tail_sublist
+#print axioms tail_history
+#print axioms capSeat_lt_quorum
+#print axioms quorum_fails_single_class
+#print axioms quorum_two_classes
+#print axioms gate_mono_support
+#print axioms gate_honest_support
+#print axioms gate_honest_support_count
+#print axioms gate_some_honest_support
+#print axioms priority_ci_bound
+#print axioms priority_feature_bound
+#print axioms aggMed_mono_raise
+#print axioms base_mono_raise
+#print axioms ahead_mono
+#print axioms gate_mono_raise
+#print axioms priority_loss_bound
+#print axioms rank_margin
+#print axioms priority_margin
+#print axioms rank_margin_ballots
+#print axioms gate_margin
+#print axioms gate_margin_dist
+#print axioms gate_margin_half
+#print axioms human_clause_subsumed
